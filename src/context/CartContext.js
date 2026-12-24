@@ -28,6 +28,14 @@ export const CartProvider = ({ children }) => {
     });
   };
 
+  const decreaseQuantity = (itemId) => {
+    setCartItems((items) => items.map((item) =>
+      item.id === itemId && item.quantity > 1
+        ? { ...item, quantity: item.quantity - 1 }
+        : item
+    ));
+  };
+
   // Fungsi untuk menghapus item dari keranjang
   const removeFromCart = (itemId) => {
     setCartItems((prevItems) => prevItems.filter((item) => item.id !== itemId));
@@ -37,6 +45,7 @@ export const CartProvider = ({ children }) => {
   const value = {
     cartItems,
     addToCart,
+    decreaseQuantity,
     removeFromCart,
   };
 

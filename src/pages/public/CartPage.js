@@ -4,7 +4,7 @@ import Navbar from '../../components/common/Navbar';
 import './PublicStyles.css';
 
 const CartPage = () => {
-  const { cartItems, removeFromCart } = useCart();
+  const { cartItems, addToCart, decreaseQuantity, removeFromCart } = useCart();
 
   const totalPrice = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
@@ -26,12 +26,23 @@ const CartPage = () => {
             {cartItems.map((item) => (
               <div key={item.id} className="cart-item">
                 <span className="cart-item-name">{item.name}</span>
-                <span className="cart-item-quantity">x {item.quantity}</span>
+                <div className="cart-item-quantity">
+                  <button
+                    aria-label={`Kurangi ${item.name}`}
+                    disabled={item.quantity === 1}
+                    onClick={() => decreaseQuantity(item.id)}
+                  >−</button>
+                  <span>{item.quantity}</span>
+                  <button aria-label={`Tambah ${item.name}`} onClick={() => addToCart(item)}>
+                    +
+                  </button>
+                </div>
                 <span className="cart-item-price">
                   Rp {(item.price * item.quantity).toLocaleString('id-ID')}
                 </span>
                 <button
                   onClick={() => removeFromCart(item.id)}
+                  aria-label={`Hapus ${item.name}`}
                   className="btn-remove"
                 >
                   Hapus
@@ -39,7 +50,7 @@ const CartPage = () => {
               </div>
             ))}
             <div className="cart-total">
-              <h3>Total: Rp {totalPrice.toLocaleString('id-ID')}</h3>
+              <h3 aria-live="polite">Total: Rp {totalPrice.toLocaleString('id-ID')}</h3>
               <button className="btn-checkout">Checkout</button>
             </div>
           </div>
